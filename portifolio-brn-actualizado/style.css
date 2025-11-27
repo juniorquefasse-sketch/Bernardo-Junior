@@ -1,0 +1,472 @@
+/* =====================================================================
+   RESET GERAL
+   Remove margens e paddings padrão, e padroniza o box-sizing
+===================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =====================================================================
+   CONFIGURAÇÕES DO HTML E BODY
+===================================================================== */
+html {
+    scroll-behavior: smooth;
+    /* Rolagem suave */
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    color: #000000;
+    background-image: url(fundo1.jpg);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    padding: 20px;
+}
+
+.principallll {
+    margin: 0 auto;
+}
+
+/* =====================================================================
+   CABEÇALHO / HEADER
+===================================================================== */
+
+/* Animação do título do header */
+header h1 {
+    transition: transform 0.3s ease;
+}
+
+header h1:hover {
+    transform: scale(1.05);
+}
+
+/* Estilo do header fixo */
+header {
+    color: rgb(20, 160, 153);
+    padding: 20px 0;
+    text-align: center;
+    position: fixed;
+    width: 100%;
+    z-index: 1;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+/* =====================================================================
+   NAVEGAÇÃO
+===================================================================== */
+nav {
+    padding: 10px;
+}
+
+nav a {
+    color: #000000;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+    opacity: 0.6;
+    transition: all 0.5s ease;
+}
+
+nav a:hover {
+    opacity: 1;
+    color: #000000;
+    /* Cor ao passar o mouse */
+}
+
+/* =====================================================================
+   BOTÃO VOLTAR AO TOPO
+===================================================================== */
+.voltar-topo {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background-color: #14a099;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    z-index: 1;
+}
+
+.voltar-topo:hover {
+    background-color: #155ebe;
+}
+
+/* =====================================================================
+   FOTO DE PERFIL E ÍCONES E BOTAO FALE CMG
+===================================================================== */
+
+.profile-pic {
+    width: 300px;
+    height: 300px;
+    border-radius: 40%;
+    object-fit: cover;
+    border: 5px solid rgb(7, 130, 139);
+    box-shadow: 4px 4px 6rex #0040ff;
+    background-color: white;
+    transition: all 1s ease;
+    animation: float 5s ease-in-out infinite;
+    margin-top: 40px;
+}
+
+.profile-pic:hover {
+    transform: scale(1.2);
+    box-shadow: 4px 5px 4rcap #14a099;
+}
+
+.icones-flex {
+    display: flex;
+    gap: 1rem;
+    padding-top: 1rem;
+}
+
+.botao-icones {
+    padding: 0.4rem;
+    border-radius: 50%;
+    background-color: #cccccc;
+    border: none;
+    cursor: pointer;
+    width: 3rem;
+    height: 3rem;
+    transition: all 1s ease;
+}
+
+.botao-icones:hover {
+    background-color: #155ebe;
+    transform: scale(1.03);
+    box-shadow: 3px 3px 5rex #2b3d3c;
+}
+
+.fale-cmg {
+    padding: 1rem 2rem;
+    border: none;
+    background-color: #14a099;
+    box-shadow: 4px 4px 2rex #0c0e14;
+    border-radius: 16px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.fale-cmg:hover {
+    animation: wave 1s ease-in-out infinite;
+}
+
+
+@keyframes wave {
+  0% {
+    transform: scale(1) skew(0deg);
+  }
+  25% {
+    transform: scale(1.1) skew(10deg);
+  }
+  50% {
+    transform: scale(1) skew(0deg);
+  }
+  75% {
+    transform: scale(1.1) skew(-10deg);
+  }
+  100% {
+    transform: scale(1) skew(0deg);
+  }
+}
+
+/* =====================================================================
+   CONTEÚDO INICIAL
+===================================================================== */
+
+.profile-container {
+    gap: 5rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+    height: 100vh;
+}
+
+.container-inicio {
+    width: 500px;
+    text-align: left;
+}
+
+.p-inicio {
+    line-height: 1.5rem;
+    margin-top: 20px;
+}
+
+/* Animação flutuante da foto */
+@keyframes float {
+
+    0%,
+    50% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* =====================================================================
+   SEÇÃO DE CONTEÚDO PADRÃO
+===================================================================== */
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+    background: rgb(255, 255, 255);
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    font-size: 45px;
+}
+
+section {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* =====================================================================
+   PROJETOS (CARDS)
+===================================================================== */
+
+.container-project {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    max-width: 1280px;
+    gap: 2rem;
+}
+
+.card-box-project {
+    height: 420px;
+    border: 2px solid #d4e4e3;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #d5d8e0;
+    box-shadow: 4px 4px 2rex #155ebe;
+    cursor: pointer;
+    transition: all 1s ease;
+}
+
+.card-box-project:hover {
+    transform: translateY(-20px);
+    box-shadow: 4px 4px 2rex #14a099;
+}
+
+.img-projecto {
+    height: 200px;
+    width: 100%;
+    object-fit: cover;
+    max-width: 100%;
+    border-radius: 5px;
+}
+
+/* =====================================================================
+   SOBRE MIM
+===================================================================== */
+
+.sobre-mim {
+    width: 1000px;
+    padding: 1rem;
+    border: 2px solid #f4f4f4;
+    border-radius: 2rem;
+    background-color: #cccccc;
+    transition: all 1s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 2rem;
+}
+
+.sobre-mim:hover {
+    transform: translateX(-20px);
+    background-color: #d4e4e3;
+    box-shadow: 4px 4px 6px #0040ff;
+    border: 2px solid #495858;
+}
+
+.titulo-eu {
+    color: rgb(19, 185, 177);
+}
+
+.box-sobre {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-about img {
+    width: 400px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+/* =====================================================================
+   BOTÕES DO CURRÍCULO
+===================================================================== */
+.flex-btn-cv {
+    padding-top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: left;
+    gap: 1rem;
+}
+
+.btn-cv {
+    padding: 1rem;
+    background-color: #14a099;
+    border: none;
+    font-weight: 700;
+    border-radius: 1rem;
+    transition: all 1s ease;
+    cursor: pointer;
+}
+
+.btn-cv:hover {
+    transform: translateY(-5px);
+}
+
+/* =====================================================================
+   HABILIDADES
+===================================================================== */
+
+.habilidades {
+    padding: 6rem 2rem;
+}
+
+.container-habi {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    max-width: 1280px;
+    gap: 2rem;
+}
+
+.card-box {
+    border: 2px solid #d4e4e3;
+    border-radius: 16px;
+    overflow: hidden;
+    background-color: #d5d8e0;
+    box-shadow: 4px 4px 2rex #155ebe;
+    transition: all 1s ease;
+}
+
+.card-box:hover {
+    transform: rotateZ(-10deg);
+    box-shadow: 4px 4px 2rex #695ac0;
+    background-color: #a2aac4;
+}
+
+.icone-habilidades {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    font-size: 80px;
+    background-color: #a2aac4;
+    color: #695ac0;
+    border-radius: 16px;
+    border: none;
+}
+
+.habi-txt {
+    padding: 1rem;
+    cursor: auto;
+}
+
+/* =====================================================================
+   CONTATOS E FORMULÁRIO
+===================================================================== */
+
+.contatos {
+    padding: 10rem;
+}
+
+form {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    max-width: 400px;
+    margin: auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+}
+
+/* =====================================================================
+   REDES SOCIAIS
+===================================================================== */
+
+.social-links {
+    text-align: center;
+}
+
+.social-links a {
+    display: inline-block;
+    margin: 10px;
+    text-decoration: none;
+    color: #333333;
+    font-weight: bold;
+}
+
+.social-links a:hover {
+    color: #0040ff;
+}
+
+/* =====================================================================
+   BOTÃO GALERIA
+===================================================================== */
+
+.btn-gaeria {
+    padding: 2rem;
+    background-color: grey;
+    border: none;
+    width: 10rem;
+}
+
+.btn-gaeria:hover {
+    background-color: #0040ff;
+}
+
+/* =====================================================================
+   AJUSTES VISUAIS GERAIS
+===================================================================== */
+
+.flex-head {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+a {
+    text-decoration: none;
+    color: #000000;
+}
+
